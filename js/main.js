@@ -32,6 +32,8 @@ if (typeof menuDialog?.showModal === "function") {
 
   const bookingFrame = bookingDialog.querySelector("iframe");
   const bookingFallback = document.getElementById("booking-title");
+  const storagePermission = "allow-storage-access-by-user-activation";
+  if (bookingFrame.sandbox.supports(storagePermission)) bookingFrame.sandbox.add(storagePermission);
   bindDialogLinks(".js_booking_link", bookingDialog, (link) => {
     bookingFallback.href = link.href;
     bookingFrame.src = link.href;
