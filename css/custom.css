@@ -192,6 +192,10 @@ h3 + p {
 }
 
 .-small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
   padding: 4px 11px;
   font-size: 1rem;
   height: 40px;
