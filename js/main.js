@@ -84,8 +84,7 @@ window.addEventListener("popstate", (event) => {
 
 const schedulingButton = document.getElementById("scheduling-button");
 if (schedulingButton) {
-  const schedulingUrl =
-    "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3gtraplbq8iUhA9MHmSO-BwadXWA4TOrokYyyzHBVH5aaFUmuBbd469pJfgmt50n28eh1cePGF?gv=true";
+  const schedulingUrl = schedulingButton.dataset.schedulingUrl;
   const schedulingScriptSrc = "/js/sceduling-button.js";
   let schedulingLoadPromise = null;
 
