@@ -2,7 +2,7 @@
 
 GitHub Pages publishes the root of `master`. It serves `index.md`, `llms.txt`, and `robots.txt` as static files. The homepage links to its Markdown version in the HTML `<head>`.
 
-Edit the homepage in `index.html` and the curated links in `llms.txt`. Run `npm ci` and `npm run build` with Node.js 22 or later. Commit the generated `index.md` with the HTML changes. GitHub Actions rebuilds it and checks for drift.
+Edit the homepage in `index.html` and the curated links in `llms.txt`. Run `npm ci` and `npm run build` with Node.js 22 or later to update `index.md` and synchronize the structured data with the visible prices. GitHub Actions rebuilds both and checks for drift.
 
 ## HTTP negotiation and response headers
 

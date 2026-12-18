@@ -7,7 +7,7 @@
 
 @font-face {
   font-family: Alegreya;
-  src: url('../Alegreya.ttf') format("truetype");
+  src: url('../Alegreya.woff2') format("woff2"), url('../Alegreya.ttf') format("truetype");
   font-style: normal;
   font-display: swap;
 }
@@ -19,6 +19,14 @@ html {
   line-height: 1.4;
   font-family: Alegreya, Serif, serif;
   -webkit-text-size-adjust: 100%; /* 2 */
+  scroll-padding-top: 90px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 a {
@@ -140,6 +148,7 @@ h3 + p {
   border: 1px solid var(--border-color);
   border-radius: 4px;
   text-decoration: none;
+  text-align: center;
   transition: all 0.1s;
   cursor: pointer;
 }
@@ -160,6 +169,7 @@ h3 + p {
   padding: 10px 20px;
   border-radius: 4px;
   text-decoration: none;
+  text-align: center;
   background: var(--background-color);
   border: 1px solid var(--border-color);
   color: #020202;
@@ -229,18 +239,22 @@ h3 + p {
 }
 
 .modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   height: 100%;
   width: 100%;
-  z-index: 10;
+  max-height: none;
+  max-width: none;
+  box-sizing: border-box;
+  border: 0;
+  margin: 0;
+  padding: 0;
   background-color: var(--background-color);
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.2s, visibility 0s 0.2s;
+  color: inherit;
+  overscroll-behavior: contain;
+}
+
+body:has(.modal[open]) {
+  overflow: hidden;
 }
 
 .modal-header {
@@ -253,14 +267,23 @@ h3 + p {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 70%;
+  min-height: 70%;
 }
 
+.booking-dialog .modal-header {
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
 
-.modal.active {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.2s;
+.booking-dialog iframe {
+  display: block;
+  width: calc(100% - 24px);
+  height: calc(100% - 72px);
+  margin: 0 auto;
+  border: 0;
+  border-radius: 8px;
+  background-color: white;
 }
 
 .highlight-block {
@@ -329,6 +352,24 @@ h3 + p {
   max-height: 200px;
 }
 
+footer #contacts {
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+footer #contacts-title {
+  margin: 0 0 12px;
+}
+
+footer .contacts {
+  display: flex;
+  gap: 12px;
+}
+
+footer .contact-link img {
+  width: 44px;
+  height: 44px;
+}
 
 footer {
   display: flex;
@@ -424,11 +465,14 @@ footer {
   font-size: 80%;
 }
 .highlight-button {
+  display: block;
   width: 100%;
+  color: inherit;
 }
 .flex-block{
   flex: 1 ;
   margin:0;
+  color: inherit;
 }
 
 .flex-container{
