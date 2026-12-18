@@ -81,13 +81,19 @@ video {
   justify-content: center;
 }
 
+.profile-portrait {
+  display: block;
+  width: min(100%, 340px);
+  aspect-ratio: 736 / 764;
+}
+
 .main-face {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 736 / 764;
   clip-path: circle();
   background-color: var(--main-color);
-  max-width: 340px;
   object-position: 3px 50px;
   background: radial-gradient(circle, var(--main-color) 30%, var(--border-color) 100%);
 }
